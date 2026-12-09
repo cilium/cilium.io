@@ -152,7 +152,7 @@ export default {
   },
   AkilaInduranga: {
     header: `Akila Induranga`,
-    bio: `Akila is a Senior Software Engineer at WSO2, and a maintainer of <a href="https://openchoreo.dev/" target="_blank" rel="noopener noreferrer">OpenChoreo</a>, an open-source internal developer platform for Kubernetes and a CNCF sandbox project.
-    He works on the platform's observability and networking layers, including the Cilium-based networking module that brings identity-based policy and Hubble observability to OpenChoreo cells.`,
+    bio: `Akila is a Senior Software Engineer at Choreo Labs, and a maintainer of <a href="https://openriti.dev/" target="_blank" rel="noopener noreferrer">OpenRiti</a>, an open-source internal developer platform for Kubernetes and a CNCF sandbox project.
+    He works on the platform's observability and networking layers, including the Cilium-based networking module that brings identity-based policy and Hubble observability to OpenRiti cells.`,
   },
 };
