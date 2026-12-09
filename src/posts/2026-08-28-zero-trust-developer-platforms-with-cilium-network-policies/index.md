@@ -4,7 +4,7 @@ date: '2026-08-28T12:00:00.000Z'
 title: 'Zero-Trust Developer Platforms with Cilium Network Policies'
 isFeatured: false
 ogImage: images/cover.png
-ogSummary: 'Learn how an internal developer platform can make zero trust the default in Kubernetes using identity-based Cilium network policies. We walk through the limits of IP-based security, L7 and FQDN rules with eBPF, how OpenChoreo generates default-deny CiliumNetworkPolicies from declared endpoint visibility, and how Hubble makes the resulting flows observable.'
+ogSummary: 'Learn how an internal developer platform can make zero trust the default in Kubernetes using identity-based Cilium network policies. We walk through the limits of IP-based security, L7 and FQDN rules with eBPF, how OpenRiti generates default-deny CiliumNetworkPolicies from declared endpoint visibility, and how Hubble makes the resulting flows observable.'
 
 categories:
   - Technology
@@ -68,15 +68,15 @@ That third option is what makes a developer platform zero-trust by default. It r
 
 None of that is achievable by just installing a CNI, and none of it requires developers to learn one. It requires abstractions that carry enough intent for the platform to act on.
 
-## What this looks like in practice: OpenChoreo and Cilium
+## What this looks like in practice: OpenRiti and Cilium
 
-Those four properties are easy to state and harder to build. They require a platform that already knows what a workload is, not just where it's running. OpenChoreo is one example of a developer platform built this way, and it's a useful one to walk through concretely, since it wires the same identity-based model straight into Cilium.
+Those four properties are easy to state and harder to build. They require a platform that already knows what a workload is, not just where it's running. OpenRiti is one example of a developer platform built this way, and it's a useful one to walk through concretely, since it wires the same identity-based model straight into Cilium.
 
-[OpenChoreo](https://openchoreo.dev/) is an open-source internal developer platform for Kubernetes, and a CNCF sandbox project. Developers work with a simpler set of Kubernetes-native abstractions (Project, Component, Environment, ...) wired to a Backstage-based portal, CI/CD, GitOps, and observability, while platform teams keep full visibility of the underlying cluster. Individual capabilities ship as swappable modules from a growing ecosystem, including a networking module that builds on Cilium as the cluster CNI.
+[OpenRiti](https://openriti.dev/) (formerly OpenChoreo) is an open-source internal developer platform for Kubernetes, and a CNCF sandbox project. Developers work with a simpler set of Kubernetes-native abstractions (Project, Component, Environment, ...) wired to a Backstage-based portal, CI/CD, GitOps, and observability, while platform teams keep full visibility of the underlying cluster. Individual capabilities ship as swappable modules from a growing ecosystem, including a networking module that builds on Cilium as the cluster CNI.
 
 Its runtime model and abstractions provide exactly what is needed to have zero trust by default.
 
-Each OpenChoreo **Project** becomes a [**Cell**](https://openchoreo.dev/docs/concepts/runtime-model/) at runtime: a secure, isolated runtime boundary that encapsulates all components of an application domain. Concretely, every (project, environment) pair maps to its own dedicated data-plane namespace, and every pod deployed into it is labelled with its full platform identity: which namespace, project, component, and environment. Components inside a cell communicate freely. Anything crossing a cell boundary goes through a defined gateway.
+Each OpenRiti **Project** becomes a [**Cell**](https://openriti.dev/docs/concepts/runtime-model/) at runtime: a secure, isolated runtime boundary that encapsulates all components of an application domain. Concretely, every (project, environment) pair maps to its own dedicated data-plane namespace, and every pod deployed into it is labelled with its full platform identity: which namespace, project, component, and environment. Components inside a cell communicate freely. Anything crossing a cell boundary goes through a defined gateway.
 
 The other half of the picture is a single field that developers already fill in. When a developer declares an endpoint on their workload, they state its visibility:
 
@@ -89,7 +89,7 @@ The other half of the picture is a single field that developers already fill in.
 
 That's the entire developer-facing surface. No selectors, no port lists, no CRDs.
 
-From there, OpenChoreo's built-in controllers do the translation. When a component is deployed, the platform renders the workload's Kubernetes resources and injects a network policy alongside them, built from the component's pod identity labels and its declared endpoint visibilities. The policy is regenerated on every reconcile, so it tracks the component as it changes rather than drifting from it.
+From there, OpenRiti's built-in controllers do the translation. When a component is deployed, the platform renders the workload's Kubernetes resources and injects a network policy alongside them, built from the component's pod identity labels and its declared endpoint visibilities. The policy is regenerated on every reconcile, so it tracks the component as it changes rather than drifting from it.
 
 For a single HTTP endpoint with `project` visibility, the result is a policy that selects the component by identity and admits traffic only from inside its own cell:
 
@@ -116,22 +116,22 @@ spec:
 
 This YAML was not written by a developer to allow ingress into their component. It's rendered at deployment time. The important part is what it omits: because a CiliumNetworkPolicy selects this component, everything not listed is denied. Default-deny isn't a separate policy the platform team must remember to apply, it's the consequence of the component having a policy at all. Raise the endpoint to `namespace` visibility and an additional rule appears, scoped to the same namespace and environment. Mark it `external` and a rule admitting ingress from the platform's gateway appears. Neither requires the developer to know any of this happened.
 
-![Generated CiliumNetworkPolicy in the OpenChoreo portal](images/openchoreo-generated-cnp.png)
+![Generated CiliumNetworkPolicy in the OpenRiti portal](images/openchoreo-generated-cnp.png)
 
-> _Fig 1: OpenChoreo’s Backstage portal Kubernetes artifacts view for a deployed component, showing the generated `CiliumNetworkPolicy` listed alongside the Deployment, Service, and HTTPRoute._
+> _Fig 1: OpenRiti’s Backstage portal Kubernetes artifacts view for a deployed component, showing the generated `CiliumNetworkPolicy` listed alongside the Deployment, Service, and HTTPRoute._
 
-For the platform engineer, adopting this is deliberately simple. Install Cilium as the CNI on the data-plane cluster, then annotate the `DataPlane`/`ClusterDataPlane` OpenChoreo custom resource to explicitly mark it as a Cilium-powered data plane.
+For the platform engineer, adopting this is deliberately simple. Install Cilium as the CNI on the data-plane cluster, then annotate the `DataPlane`/`ClusterDataPlane` OpenRiti custom resource to explicitly mark it as a Cilium-powered data plane.
 
 ```shell
 kubectl annotate clusterdataplanes.openchoreo.dev default \
   openchoreo.dev/networkpolicyprovider=cilium --overwrite
 ```
 
-Every subsequent deployment renders CiliumNetworkPolicies instead of standard Kubernetes NetworkPolicies. Without the annotation, OpenChoreo emits plain NetworkPolicies, so clusters without Cilium still get project isolation, just at L3/L4. Same developer abstraction, different enforcement engine underneath. That's what makes the abstraction worth having: the platform team can upgrade the enforcement model without touching a single application.
+Every subsequent deployment renders CiliumNetworkPolicies instead of standard Kubernetes NetworkPolicies. Without the annotation, OpenRiti emits plain NetworkPolicies, so clusters without Cilium still get project isolation, just at L3/L4. Same developer abstraction, different enforcement engine underneath. That's what makes the abstraction worth having: the platform team can upgrade the enforcement model without touching a single application.
 
-Currently, the generated policies use Cilium's L7 hook for network observability: an empty HTTP rule allows all requests on the port while routing them through Envoy so Hubble can observe them. They also cover ingress only: OpenChoreo does not yet derive egress rules from a developer-facing abstraction.
+Currently, the generated policies use Cilium's L7 hook for network observability: an empty HTTP rule allows all requests on the port while routing them through Envoy so Hubble can observe them. They also cover ingress only: OpenRiti does not yet derive egress rules from a developer-facing abstraction.
 
-That doesn't leave egress ungoverned, it just moves the control point from the endpoint to the cell boundary. A `ProjectType` carries a list of resource templates that OpenChoreo renders into the cell namespace of every project of that type, and a template can be any namespace-scoped manifest, including a CiliumNetworkPolicy. The platform engineer writes the policy once and every cell created from that project type inherits it:
+That doesn't leave egress ungoverned, it just moves the control point from the endpoint to the cell boundary. A `ProjectType` carries a list of resource templates that OpenRiti renders into the cell namespace of every project of that type, and a template can be any namespace-scoped manifest, including a CiliumNetworkPolicy. The platform engineer writes the policy once and every cell created from that project type inherits it:
 
 ```yaml
 apiVersion: openchoreo.dev/v1alpha1
@@ -183,7 +183,7 @@ That distinction matters: this is a pattern, not a native abstraction. The platf
 
 Identifying workloads by platform identity instead of IP has a useful side effect: the network observability data arrives labelled with concepts developers actually use.
 
-Because Hubble sees every flow and knows each endpoint's project, component, and environment, OpenChoreo can render network behaviour in the developer's own context rather than as a table of IP addresses. The [Cilium networking module](https://openchoreo.dev/ecosystem/item/networking-cilium/) for OpenChoreo surfaces the following network observability features:
+Because Hubble sees every flow and knows each endpoint's project, component, and environment, OpenRiti can render network behaviour in the developer's own context rather than as a table of IP addresses. The [Cilium networking module](https://openriti.dev/ecosystem/networking-cilium/) for OpenRiti surfaces the following network observability features:
 
 - A runtime cell diagram showing which components are genuinely talking to each other, derived from live Hubble flows.
 - Real-time wirelogs: a live stream of Hubble flow events, scoped per component, with source and destination resolved to platform identities rather than pod IPs.
@@ -212,8 +212,8 @@ Identity-based policy makes the enforcement model durable enough to automate; a 
 ## References
 
 - [Cilium documentation](https://docs.cilium.io/) — eBPF datapath, identities, and network policy reference
-- [OpenChoreo Cilium networking module](https://openchoreo.dev/ecosystem/item/networking-cilium/) — installation, configuration, and compatibility matrix
-- [OpenChoreo runtime model](https://openchoreo.dev/docs/concepts/runtime-model/) — cells, gateway topology, and isolation boundaries
-- [OpenChoreo repository](https://github.com/openchoreo/openchoreo)
+- [OpenRiti Cilium networking module](https://openriti.dev/ecosystem/networking-cilium/) — installation, configuration, and compatibility matrix
+- [OpenRiti runtime model](https://openriti.dev/docs/concepts/runtime-model/) — cells, gateway topology, and isolation boundaries
+- [OpenRiti repository](https://github.com/openchoreo/openchoreo)
 
 <BlogAuthor {...authors.AkilaInduranga} />
