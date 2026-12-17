@@ -18,7 +18,7 @@ import MeltwaterOfficeImage from 'images/pages/industries/ai/meltwater-office.jp
 import RouterBee from 'images/pages/industries/ai/router-bee.png';
 import OpenaiOfficeImage from 'images/pages/industries/ai/openai-office.jpg';
 import EccoOfficeImage from 'images/pages/industries/e-commerce/ecco-office.webp';
-import PreferrednetworksOfficeImage from 'images/pages/industries/ai/preferred-networks-office.jpg';
+import PreferrednetworksOfficeImage from 'images/pages/industries/ai/preferrednetworksoffice.jpg';
 import MainLayout from 'layouts/main/main';
 
 const heroContent = {
