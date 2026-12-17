@@ -121,6 +121,10 @@ export default {
     bio: `Donia Chaiehloudj is a Senior Software Engineer and Community Oriented at Isovalent.
     She has been working on Cilium and eBPF technologies, focusing on networking and security solutions.`,
   },
+  DanFinneran: {
+    header: `Dan Finneran`,
+    bio: `Dan Finneran is a Principal Community Advocate at Isovalent at Cisco.`,
+  },
   KatieMeinders: {
     header: `Katie Meinders`,
     bio: `Katie Meinders is a Community Builder at Isovalent where
