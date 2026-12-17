@@ -209,9 +209,6 @@ const {
   michelin,
   paypal,
   splunk,
-  celonis,
-  etraveli,
-  preferredNetworks,
 } = caseStudiesData;
 
 const hero = {
@@ -327,7 +324,6 @@ const userCommunity1 = {
     michelin,
     splunk,
     celonis,
-    etraveli,
     preferredNetworks,
   ],
 };
