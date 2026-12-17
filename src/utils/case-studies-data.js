@@ -31,6 +31,7 @@ export default {
       {
         linkText: 'Case Study',
         linkUrl: 'https://www.cncf.io/case-studies/etraveli-group/',
+        linkTarget: '_blank',
       },
       {
         linkText: 'Talk',
