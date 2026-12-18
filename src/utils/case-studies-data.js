@@ -1,4 +1,60 @@
 export default {
+  aiCopilotCompany: {
+    iconName: 'aiCopilotCompany',
+    text: 'An enterprise AI copilot company uses Cilium on Amazon EKS for zero-trust network policy enforcement and service visibility',
+    links: [
+      {
+        linkText: 'Case Study',
+        linkUrl: 'https://www.cncf.io/case-studies/cloudchipr/',
+        linkTarget: '_blank',
+      },
+    ],
+  },
+  s3ns: {
+    iconName: 's3ns',
+    text: '<b>S3NS</b> uses Cilium ClusterMesh and the Multi-Cluster Service API to build secure multi-cluster platforms',
+    links: [
+      {
+        linkText: 'Talk',
+        linkUrl:
+          'https://www.youtube.com/watch?v=ENgE6V1M3zg&list=PLDg_GiBbAx-mSQHa1y9Z9sjBYUmG2FBCZ&index=6',
+        linkTarget: '_blank',
+      },
+    ],
+  },
+  sncf: {
+    iconName: 'sncf',
+    text: '<b>SNCF</b> uses Cilium for high-performance networking and observability on its on-premises Kubernetes platform',
+    links: [
+      {
+        linkText: 'Case Study',
+        linkUrl: 'https://www.cncf.io/case-studies/sncf/',
+        linkTarget: '_blank',
+      },
+    ],
+  },
+  snowCorp: {
+    iconName: 'snowCorp',
+    text: '<b>SNOW Corp.</b> uses Cilium as the CNI for its multi-region Kubernetes platform serving GenAI features to 200M+ users',
+    links: [
+      {
+        linkText: 'Case Study',
+        linkUrl: 'https://www.cncf.io/case-studies/snow-corp/',
+        linkTarget: '_blank',
+      },
+    ],
+  },
+  geico: {
+    iconName: 'geico',
+    text: '<b>GEICO</b> uses Cilium Network Policies alongside Istio to secure multi-tenant Kubernetes environments',
+    links: [
+      {
+        linkText: 'Talk',
+        linkUrl: 'https://www.youtube.com/watch?v=71NwaH0y5OM',
+        linkTarget: '_blank',
+      },
+    ],
+  },
   asana: {
     iconName: 'asana',
     text: '<b>Asana</b> uses Cilium for cloud native networking, observability, and security',
@@ -575,6 +631,11 @@ export default {
       {
         linkText: 'Talk 5',
         linkUrl: 'https://www.youtube.com/watch?v=CcOKo4BrU2w',
+        linkTarget: '_blank',
+      },
+      {
+        linkText: 'Talk 6',
+        linkUrl: 'https://www.youtube.com/watch?v=8tSzwit1p4s',
         linkTarget: '_blank',
       },
     ],
@@ -1234,8 +1295,13 @@ export default {
         linkTarget: '_blank',
       },
       {
-        linkText: 'Talk',
+        linkText: 'Talk 1',
         linkUrl: 'https://youtu.be/4Y8fEN_MhYo?si=xdJ5DSwch0U4OHMw',
+        linkTarget: '_blank',
+      },
+      {
+        linkText: 'Talk 2',
+        linkUrl: 'https://www.youtube.com/watch?v=Z98-5oREmjw',
         linkTarget: '_blank',
       },
     ],
