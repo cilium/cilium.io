@@ -83,6 +83,7 @@ import FPTTelecomLogo from './images/fpttelecom.inline.svg';
 import FRSCALogo from './images/frsca.inline.svg';
 import GcoreLogo from './images/gcore.inline.svg';
 import GdataLogo from './images/gdata.inline.svg';
+import GeicoLogo from './images/geico.inline.svg';
 import GiantSwarmLogo from './images/giant-swarm.inline.svg';
 import GresearchLogo from './images/gresearch.inline.svg';
 import GuidaLogo from './images/guida.inline.svg';
@@ -173,6 +174,8 @@ import SkybetLogo from './images/skybet.inline.svg';
 import SmartNewsLogo from './images/smartnews.inline.svg';
 import SmileLogo from './images/smile.inline.svg';
 import SnappLogo from './images/snapp.inline.svg';
+import SncfLogo from './images/sncf.inline.svg';
+import SnowCorpLogo from './images/snow-corp.inline.svg';
 import SoloLogo from './images/solo.inline.svg';
 import SonyLogo from './images/sony.inline.svg';
 import SpectroCloudLogo from './images/spectrocloud.inline.svg';
@@ -406,6 +409,11 @@ const icons = {
   xata: XataLogo,
   pagali: PagaliLogo,
   paypal: PaypalLogo,
+  geico: GeicoLogo,
+  sncf: SncfLogo,
+  snowCorp: SnowCorpLogo,
+  aiCopilotCompany: Placeholder,
+  s3ns: Placeholder,
 };
 
 const UserCommunity = ({

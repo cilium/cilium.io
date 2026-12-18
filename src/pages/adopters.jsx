@@ -208,6 +208,11 @@ const {
   pagali,
   michelin,
   paypal,
+  aiCopilotCompany,
+  s3ns,
+  sncf,
+  snowCorp,
+  geico,
 } = caseStudiesData;
 
 const hero = {
@@ -321,6 +326,11 @@ const userCommunity1 = {
     telefonica,
     cleverCloud,
     michelin,
+    aiCopilotCompany,
+    s3ns,
+    sncf,
+    snowCorp,
+    geico,
   ],
 };
 
