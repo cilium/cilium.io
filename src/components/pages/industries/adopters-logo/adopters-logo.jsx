@@ -30,6 +30,7 @@ import DocaposteLogo from './images/docaposte.inline.svg';
 import EgdelessLogo from './images/edgeless.inline.svg';
 import EficodeLogo from './images/eficode.inline.svg';
 import ElasticPathLogo from './images/elasticpath.inline.svg';
+import EtraveliLogo from './images/etraveli.inline.svg';
 import EquinixLogo from './images/equinix.inline.svg';
 import Et888Logo from './images/et888.inline.svg';
 import F5Logo from './images/f5.inline.svg';
@@ -125,6 +126,7 @@ const logos = {
   elasticpath: ElasticPathLogo,
   equinix: EquinixLogo,
   et888: Et888Logo,
+  etraveli: EtraveliLogo,
   f5: F5Logo,
   flipkart: FlipkartLogo,
   form3: Form3Logo,
