@@ -20,8 +20,10 @@ export default {
     links: [
       {
         linkText: 'Talk',
-        linkUrl:
-          'https://www.youtube.com/watch?v=KWS-NaZd62M&list=PLDg_GiBbAx-mSQHa1y9Z9sjBYUmG2FBCZ&index=7',
+        linkUrl: 'https://www.youtube.com/watch?v=KWS-NaZd62M&list=PLDg_GiBbAx-mSQHa1y9Z9sjBYUmG2FBCZ&index=7',
+        linkTarget: '_blank',
+      },
+      {
         linkText: 'Case Study',
         linkUrl: 'https://www.cncf.io/case-studies/etraveli-group/',
         linkTarget: '_blank',
