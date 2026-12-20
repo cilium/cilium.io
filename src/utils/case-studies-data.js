@@ -19,6 +19,9 @@ export default {
     text: '<b>Etraveli Group</b> uses Cilium to replace legacy on-premises hardware load balancers',
     links: [
       {
+        linkText: 'Talk',
+        linkUrl:
+          'https://www.youtube.com/watch?v=KWS-NaZd62M&list=PLDg_GiBbAx-mSQHa1y9Z9sjBYUmG2FBCZ&index=7',
         linkText: 'Case Study',
         linkUrl: 'https://www.cncf.io/case-studies/etraveli-group/',
         linkTarget: '_blank',
@@ -1810,7 +1813,7 @@ export default {
   },
   splunk: {
     iconName: 'splunk',
-    text: '<b>Splunk</b> deployed Tetragon across its Kubernetes clusters to serve as the foundation of its runtime security observability program, replacing three existing tools.',
+    text: '<b>Splunk</b> deployed Tetragon across its Kubernetes clusters to serve as the foundation of its runtime security observability program, replacing three existing tools',
     links: [
       {
         linkText: 'Case Study',
