@@ -1,5 +1,5 @@
 export default {
-  aiCopilotCompany: {
+  CopilotCompany: {
     iconName: 'CopilotCompany',
     text: 'An enterprise AI copilot company uses Cilium on Amazon EKS for zero-trust network policy enforcement and service visibility',
     links: [
