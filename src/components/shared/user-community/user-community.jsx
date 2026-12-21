@@ -412,7 +412,7 @@ const icons = {
   geico: GeicoLogo,
   sncf: SncfLogo,
   snowCorp: SnowCorpLogo,
-  aiCopilotCompany: Placeholder,
+  CopilotCompany: Placeholder,
   s3ns: Placeholder,
 };
 
