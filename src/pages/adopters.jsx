@@ -208,7 +208,7 @@ const {
   pagali,
   michelin,
   paypal,
-  aiCopilotCompany,
+  CopilotCompany,
   s3ns,
   sncf,
   snowCorp,
