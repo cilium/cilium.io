@@ -326,7 +326,7 @@ const userCommunity1 = {
     telefonica,
     cleverCloud,
     michelin,
-    aiCopilotCompany,
+    CopilotCompany,
     s3ns,
     sncf,
     snowCorp,
