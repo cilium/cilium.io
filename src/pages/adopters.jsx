@@ -213,6 +213,7 @@ const {
   sncf,
   snowCorp,
   geico,
+  splunk,
 } = caseStudiesData;
 
 const hero = {
@@ -321,7 +322,6 @@ const userCommunity1 = {
     ovh,
     zynga,
     asana,
-    etraveli,
     suse,
     telefonica,
     cleverCloud,
@@ -331,6 +331,9 @@ const userCommunity1 = {
     sncf,
     snowCorp,
     geico,
+    splunk,
+    celonis,
+    etraveli,
   ],
 };
 
@@ -372,7 +375,6 @@ const userCommunity2 = {
     arangodb,
     acoss,
     canonical,
-    celonis,
     melenion,
     civo,
     kubesphere,
