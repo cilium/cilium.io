@@ -208,6 +208,11 @@ const {
   pagali,
   michelin,
   paypal,
+  CopilotCompany,
+  s3ns,
+  sncf,
+  snowCorp,
+  geico,
   splunk,
 } = caseStudiesData;
 
@@ -321,6 +326,11 @@ const userCommunity1 = {
     telefonica,
     cleverCloud,
     michelin,
+    CopilotCompany,
+    s3ns,
+    sncf,
+    snowCorp,
+    geico,
     splunk,
     celonis,
     etraveli,
